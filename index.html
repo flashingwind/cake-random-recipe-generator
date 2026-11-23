@@ -181,10 +181,11 @@ const ANCHORS = [
   { id:'popover',   name:'ポップオーバー', color:'#007f78', shape:'drop',     method:'mix', sugar:0,  egg:100, fat:13, fatType:'butter', liquid:158, bp:0,   temp:220, time:25 },
   { id:'waffle',    name:'ワッフル',       color:'#e64b32', shape:'frame',    method:'mix', sugar:28, egg:50,  fat:21, fatType:'butter', liquid:135, bp:4,   temp:180, time:5 },
   { id:'focaccia',  name:'フォカッチャ',   color:'#687719', shape:'rect',     method:'mix', sugar:4,  egg:0,   fat:8,  fatType:'oil',    liquid:74,  bp:0,   temp:220, time:25 },
+  { id:'souffle-pancake', name:'スフレパンケーキ', color:'#d978a5', shape:'circle', method:'separate', sugar:50, egg:180, fat:10, fatType:'oil', liquid:65, bp:3, temp:160, time:12 },
 ];
 
 // 境界カテゴリ（ソーダブレッド等）は領域を締める杭として学習にだけ使う。表示と生成は従来の7カテゴリ。
-const DISPLAY_CATEGORIES = ['パウンドケーキ','ジェノワーズ','シフォンケーキ','カステラ','エンゼルフード','ホットケーキ','クレープ'];
+const DISPLAY_CATEGORIES = ['パウンドケーキ','ジェノワーズ','シフォンケーキ','カステラ','エンゼルフード','スフレパンケーキ','ホットケーキ','クレープ'];
 const DISPLAY_ANCHORS = ANCHORS.filter(a=>DISPLAY_CATEGORIES.includes(ANCHORS.find(b=>b.id===a.id.replace(/-home$/,'')).name));
 function isStandardRecipe(recipe){
   return !/[（(]家庭用[）)]/.test(recipe.name);
@@ -432,6 +433,7 @@ function recipeFor(s){
   const moldByMethod = { cream:'パウンド型', foam:'15cm丸型', separate:'17cmシフォン型（または15cm丸型）', mix:'フライパン' };
   if (followsNearest && nearestName==='カステラ') moldByMethod.foam='カステラ型';
   if (followsNearest && nearestName==='エンゼルフード') moldByMethod.separate='エンゼル型';
+  if (followsNearest && nearestName==='スフレパンケーキ') moldByMethod.separate='フライパン';
   const flour = recipeFlourOverride ?? FLOUR_BY_METHOD[s.method], k = flour/100;
   const rows = [{label:'小麦粉', grams:flour, key:'flour'}];
   if (s.method==='foam' && nearestAnchor(s).a.id==='castella') rows[0] = {label:'小麦粉（カステラは強力粉）', grams:flour, key:'flour'};
@@ -487,6 +489,8 @@ function recipeFor(s){
     steps.push(thin
       ? 'フライパンに生地を薄く広げ、縁が乾いたら返してさっと焼く（クレープ式）。'
       : '弱火のフライパンに厚めに流し、表面が乾いてきたら返して焼く（ホットケーキ式）。');
+  } else if (followsNearest && nearestName==='スフレパンケーキ') {
+    steps.push('油を薄くひいたフライパンに生地をこんもり盛り、少量の水を加えてふたをする。弱火で片面を焼き、裏返して中まで火を通す。');
   } else {
     steps.push(`型に流し、${s.temp}℃で約${s.time}分焼く。竹串を刺して生地がつかなければ焼き上がり。`);
   }

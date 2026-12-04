@@ -177,7 +177,7 @@
 <script src="data/viability-grid.js?v=0414232a5d65"></script>
 <script src="svm-regions.js?v=1bbcd2ec9bee"></script>
 <script src="overview-3d.js?v=83039b6caa24"></script>
-<script src="semantic-axes.js?v=d476509078dd"></script>
+<script src="semantic-axes.js?v=8ac7def6f4bc"></script>
 <script>
 // ===== 基準点（既存ケーキ）。すべて小麦粉100gあたり =====
 // 名前に「（家庭用）」が付く基準点は家庭用、それ以外は標準的な配合。
@@ -758,7 +758,7 @@ function render(syncSliders = true){
   regionTiles = makeRegionTiles();
   for (const m of ['cream','foam','separate','mix']) drawPlot(document.getElementById('plot-'+m), m);
 }
-document.getElementById('trainingSummary').textContent = `使用モデル：${SVM_FIELD.model}。実レシピ${SVM_FIELD.summary.publicRecipes}件＋基準点${SVM_FIELD.summary.anchorEstimates}件で学習。`;
+document.getElementById('trainingSummary').textContent = `使用モデル：${SVM_FIELD.model}。薄力粉明記の実レシピ${SVM_FIELD.summary.publicRecipes}件＋基準点${SVM_FIELD.summary.anchorEstimates}件で学習（対象外${SVM_FIELD.summary.excludedPublicRecipes}件は表示用のみ）。`;
 
 // Boundary probes are independent of KDE training. Ingredient quantities below
 // are approximate grams per 100 g flour, transcribed from sourced recipes.

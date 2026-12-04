@@ -3,12 +3,12 @@ const assert=require('node:assert/strict');
 const {INPUTS,selectAutoAxes,build,pca}=require('../semantic-axes.js');
 
 const rows=[
- {id:'a',category:'パウンドケーキ',egg:100,sugar:100,fat:83,liquid:0,bp:1,color:'#b85b18'},
- {id:'b',category:'パウンドケーキ',egg:110,sugar:95,fat:80,liquid:5,bp:1,color:'#b85b18'},
- {id:'c',category:'ジェノワーズ',egg:190,sugar:95,fat:20,liquid:20,bp:0,color:'#2468d1'},
- {id:'d',category:'ジェノワーズ',egg:200,sugar:100,fat:18,liquid:22,bp:0,color:'#2468d1'},
- {id:'e',category:'シフォンケーキ',egg:300,sugar:100,fat:50,liquid:65,bp:2,color:'#15945c'},
- {id:'f',category:'シフォンケーキ',egg:290,sugar:105,fat:48,liquid:70,bp:2,color:'#15945c'}
+ {id:'a',category:'パウンドケーキ',flour:'薄力粉',egg:100,sugar:100,fat:83,liquid:0,bp:1,color:'#b85b18'},
+ {id:'b',category:'パウンドケーキ',flour:'薄力粉',egg:110,sugar:95,fat:80,liquid:5,bp:1,color:'#b85b18'},
+ {id:'c',category:'ジェノワーズ',flour:'薄力粉',egg:190,sugar:95,fat:20,liquid:20,bp:0,color:'#2468d1'},
+ {id:'d',category:'ジェノワーズ',flour:'薄力粉',egg:200,sugar:100,fat:18,liquid:22,bp:0,color:'#2468d1'},
+ {id:'e',category:'シフォンケーキ',flour:'薄力粉',egg:300,sugar:100,fat:50,liquid:65,bp:2,color:'#15945c'},
+ {id:'f',category:'シフォンケーキ',flour:'薄力粉',egg:290,sugar:105,fat:48,liquid:70,bp:2,color:'#15945c'}
 ];
 const anchors=[{id:'pound',name:'パウンドケーキ',egg:100,sugar:100,fat:83,liquid:0,bp:1,color:'#b85b18'}];
 
@@ -37,10 +37,13 @@ test('PCA returns three finite components and projects all input rows',()=>{
  assert.ok(model.pca.components.every(component=>Number.isFinite(component.variance)));
 });
 
-test('rice flour and premixed flour are excluded without mutating source rows',()=>{
+test('all flour not explicitly identified as cake flour is excluded without mutating source rows',()=>{
  const mixed=rows.concat([
   {id:'rice',category:'米粉ケーキ',flour:'米粉',egg:80,sugar:80,fat:30,liquid:50,bp:2},
-  {id:'tempura',category:'天ぷら',flour:'天ぷら粉',egg:80,sugar:80,fat:30,liquid:50,bp:2}
+  {id:'tempura',category:'天ぷら',flour:'天ぷら粉',egg:80,sugar:80,fat:30,liquid:50,bp:2},
+  {id:'ambiguous',category:'ケーキ',flour:'小麦粉',egg:80,sugar:80,fat:30,liquid:50,bp:2},
+  {id:'bread',category:'ケーキ',flour:'強力粉',egg:80,sugar:80,fat:30,liquid:50,bp:2},
+  {id:'blend',category:'ケーキ',flour:'薄力粉・強力粉',egg:80,sugar:80,fat:30,liquid:50,bp:2}
  ]);
  const eligible=require('../semantic-axes.js').eligibleFlourRows(mixed);
  assert.equal(eligible.length,rows.length);
@@ -52,6 +55,6 @@ test('current published recipe set selects the pound-basis axes after flour filt
  const context={};
  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../data/svm-field.js'),'utf8'),context);
  const eligible=require('../semantic-axes.js').eligibleFlourRows(context.SVM_FIELD.rows);
- assert.equal(eligible.length,160);
+ assert.equal(eligible.length,11);
  assert.deepEqual(selectAutoAxes(eligible).keys,['egg','sugar','fat']);
 });

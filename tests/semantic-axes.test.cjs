@@ -59,6 +59,12 @@ test('current deduplicated display rows retain only explicitly identified cake f
  assert.equal(context.SVM_FIELD.rows.filter(row=>row.trainingEligible).length,11);
  assert.equal(context.SVM_FIELD.rows.filter(row=>!row.trainingEligible).length,168);
  assert.ok(context.SVM_FIELD.rows.filter(row=>row.trainingEligible).every(row=>row.flour==='薄力粉'));
+ assert.equal(context.SVM_FIELD.summary.eligibleCategoryCounts['カステラ'],2);
+ assert.equal(context.SVM_FIELD.summary.eligibleCategoryCounts['ソーダブレッド'],5);
+ assert.equal(context.SVM_FIELD.summary.eligibleCategoryCounts['ポップオーバー'],4);
+ assert.equal(context.SVM_FIELD.probabilities.length,14007);
+ assert.ok(context.SVM_FIELD.probabilities.every(p=>p.length===context.SVM_FIELD.classes.length));
+ assert.ok(context.SVM_FIELD.probabilities.every(p=>Math.abs(p.reduce((sum,v)=>sum+v,0)-1)<0.0001));
  assert.equal(eligible.length,11);
  assert.equal(selectAutoAxes(eligible).keys.length,3);
  assert.ok(selectAutoAxes(eligible).score && Number.isFinite(selectAutoAxes(eligible).score.score));

@@ -31,10 +31,8 @@
         nearest.push({d,label:rows[j].category});
       }
       nearest.sort((a,b)=>a.d-b.d);
-      const neighbors=nearest.slice(0,Math.min(5,nearest.length)),votes=new Map();
-      neighbors.forEach(n=>votes.set(n.label,(votes.get(n.label)||0)+1));
-      const winner=[...votes].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))[0];
-      if(winner&&winner[0]===rows[i].category)correct++;
+      const neighbors=nearest.slice(0,Math.min(5,nearest.length));
+      if(nearest[0]&&nearest[0].label===rows[i].category)correct++;
       mixing+=entropy(neighbors.map(n=>n.label));
     }
     const accuracy=correct/Math.max(1,rows.length),continuity=mixing/Math.max(1,rows.length);

@@ -1,0 +1,37 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const {INPUTS,selectAutoAxes,build,pca}=require('../semantic-axes.js');
+
+const rows=[
+ {id:'a',category:'パウンドケーキ',egg:100,sugar:100,fat:83,liquid:0,bp:1,color:'#b85b18'},
+ {id:'b',category:'パウンドケーキ',egg:110,sugar:95,fat:80,liquid:5,bp:1,color:'#b85b18'},
+ {id:'c',category:'ジェノワーズ',egg:190,sugar:95,fat:20,liquid:20,bp:0,color:'#2468d1'},
+ {id:'d',category:'ジェノワーズ',egg:200,sugar:100,fat:18,liquid:22,bp:0,color:'#2468d1'},
+ {id:'e',category:'シフォンケーキ',egg:300,sugar:100,fat:50,liquid:65,bp:2,color:'#15945c'},
+ {id:'f',category:'シフォンケーキ',egg:290,sugar:105,fat:48,liquid:70,bp:2,color:'#15945c'}
+];
+const anchors=[{id:'pound',name:'パウンドケーキ',egg:100,sugar:100,fat:83,liquid:0,bp:1,color:'#b85b18'}];
+
+test('pound coordinate mode uses egg, sugar and pure fat in that order',()=>{
+ const model=build(rows,anchors,'pound');
+ assert.deepEqual(model.axes.map(a=>a.key),['egg','sugar','fat']);
+ assert.deepEqual(model.points[0].coords,[100,100,83]);
+ assert.match(model.description,/小麦粉100g固定/);
+});
+
+test('automatic mode selects exactly three numeric input fields and reports alternatives',()=>{
+ const selected=selectAutoAxes(rows);
+ assert.equal(selected.keys.length,3);
+ assert.equal(new Set(selected.keys).size,3);
+ assert.ok(selected.keys.every(key=>INPUTS.some(field=>field.key===key)));
+ assert.ok(selected.score && Number.isFinite(selected.score.score));
+ assert.ok(selected.alternatives.length>0);
+});
+
+test('PCA returns three finite components and projects all input rows',()=>{
+ const model=build(rows,anchors,'pca');
+ assert.equal(model.axes.length,3);
+ assert.equal(model.points.length,rows.length+anchors.length);
+ assert.ok(model.points.every(point=>point.coords.length===3&&point.coords.every(Number.isFinite)));
+ assert.ok(model.pca.components.every(component=>Number.isFinite(component.variance)));
+});

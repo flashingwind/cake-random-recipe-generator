@@ -138,6 +138,24 @@
     <div class="note" id="regionDetails" aria-live="polite">グラフをクリックして領域の根拠を確認できます。</div>
     <div class="legend" id="legend"></div>
   </section>
+
+  <section class="card" aria-label="材料配合の座標系">
+    <h2>材料配合の3D座標系（比較表示）</h2>
+    <p class="note">既存の脂肪・卵・水分の確率領域とは別の、実レシピと基準点の散布図です。パウンド基準・入力項目の自動選択・統計的な主成分を切り替えて比較できます。</p>
+    <div class="seg-row">
+      <label>座標系：
+        <select id="semanticAxesMode">
+          <option value="pound">パウンド基準（卵・砂糖・純脂肪）</option>
+          <option value="auto">入力項目から自動選択</option>
+          <option value="pca">統計的合成軸（PCA）</option>
+          <option value="derived" disabled>製菓的な派生指標（定義検証後に追加）</option>
+        </select>
+      </label>
+    </div>
+    <canvas id="semanticAxes3d" width="960" height="540" tabindex="0" role="img" style="width:100%;aspect-ratio:16/9;height:auto;display:block;border:1px solid var(--line);border-radius:8px;touch-action:none;cursor:grab"></canvas>
+    <p class="note" id="semanticAxesDetails" aria-live="polite"></p>
+    <p class="note">パウンド基準は小麦粉100g固定。卵・砂糖・純脂肪を軸にし、バターは脂肪分83%として換算します。自動選択は卵・砂糖・純脂肪・追加水分・BPから3軸を選びます。PCAは5項目を標準化した合成軸です。いずれもカテゴリの類似度を表すもので、焼成の成功率を表すものではありません。</p>
+  </section>
   <section class="card" aria-label="レシピ共有">
     <h2>レシピを共有</h2>
     <div class="share-row" aria-label="レシピを共有">
@@ -159,6 +177,7 @@
 <script src="data/viability-grid.js?v=0414232a5d65"></script>
 <script src="svm-regions.js?v=1bbcd2ec9bee"></script>
 <script src="overview-3d.js?v=83039b6caa24"></script>
+<script src="semantic-axes.js?v=457e4abc31f5"></script>
 <script>
 // ===== 基準点（既存ケーキ）。すべて小麦粉100gあたり =====
 // 名前に「（家庭用）」が付く基準点は家庭用、それ以外は標準的な配合。
@@ -973,6 +992,14 @@ for(const id of ['shareInstagram','shareInstagramBottom']) document.getElementBy
   copyShareText(recipeShareText()+'\n'+recipeShareURL(),
     '投稿文とURLをコピーしました。Instagramのキャプションに貼り付け、ストーリーズではリンクスタンプも利用できます。');
 });
+
+const semanticAxes=RecipeSemanticAxes.create(document.getElementById('semanticAxes3d'),{
+  rows:SVM_FIELD.rows,
+  anchors:ANCHORS,
+  details:document.getElementById('semanticAxesDetails')
+});
+document.getElementById('semanticAxesMode').addEventListener('change',event=>semanticAxes.setMode(event.target.value));
+semanticAxes.render();
 
 const recipeQueryKeys=[...PARAMS.map(p=>p.key),'method','fatType','bp','temp','time','flour'];
 const query=new URLSearchParams(location.search);

@@ -38,9 +38,11 @@
     const accuracy=correct/Math.max(1,rows.length),continuity=mixing/Math.max(1,rows.length);
     return {score:accuracy*(.7+.3*continuity),accuracy,continuity};
   }
-  // All wheat-flour variants are treated as the agreed thin-flour baseline;
-  // rice flour and premixed tempura flour are not part of this cake space.
-  function eligibleFlourRows(rows){return rows.filter(r=>!/(米粉|天ぷら粉|ホットケーキミックス)/.test(String(r.flour||'')));}
+  // Only explicitly identified thin cake flour is eligible.
+  // Ambiguous or different flour types are excluded; source data is untouched.
+  function eligibleFlourRows(rows){
+    return rows.filter(r=>String(r.flour||'').trim()==='薄力粉');
+  }
   function selectAutoAxes(rows){
     const usable=eligibleFlourRows(rows).filter(r=>INPUTS.every(f=>Number.isFinite(Number(r[f.key]))));
     const candidates=combinations(INPUTS.map(f=>f.key),3).map(keys=>Object.assign({keys},combinationScore(usable,keys)));

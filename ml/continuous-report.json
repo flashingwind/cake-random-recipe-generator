@@ -6,39 +6,54 @@
     "egg",
     "liquid"
   ],
-  "flour_filter": "flour == '薄力粉'",
+  "flour_filter": "explicit 薄力粉, or 小麦粉 in パウンドケーキ/ジェノワーズ/シフォンケーキ (registered cake-flour assumption)",
   "evaluation": "leave-one-source-host-out; folds missing a target class in training are omitted",
-  "observed_recipes": 11,
-  "evaluated_recipes": 8,
+  "observed_recipes": 76,
+  "observed_per_category": {
+    "パウンドケーキ": 22,
+    "ジェノワーズ": 18,
+    "シフォンケーキ": 25,
+    "カステラ": 2,
+    "ソーダブレッド": 5,
+    "ポップオーバー": 4
+  },
+  "evaluated_recipes": 56,
   "skipped_folds": [
     {
       "host": "www.cotta.jp",
-      "recipes": 3,
+      "recipes": 20,
       "missing_training_classes": [
         "カステラ"
       ]
     }
   ],
-  "correct": 7,
-  "accuracy": 0.875,
+  "correct": 52,
+  "accuracy": 0.9285714285714286,
   "per_category": {
     "カステラ": {
       "count": 0,
       "correct": 0
     },
+    "シフォンケーキ": {
+      "count": 19,
+      "correct": 19
+    },
+    "ジェノワーズ": {
+      "count": 14,
+      "correct": 14
+    },
     "ソーダブレッド": {
       "count": 4,
-      "correct": 4
+      "correct": 3
+    },
+    "パウンドケーキ": {
+      "count": 15,
+      "correct": 13
     },
     "ポップオーバー": {
       "count": 4,
       "correct": 3
     }
   },
-  "evaluation_note": "Very small, category-imbalanced sample; exploratory only, not a reliable performance estimate.",
-  "observed_per_category": {
-    "カステラ": 2,
-    "ソーダブレッド": 5,
-    "ポップオーバー": 4
-  }
+  "evaluation_note": "Small and category-imbalanced sample; exploratory only, not a reliable performance estimate."
 }

@@ -22,10 +22,15 @@ ROOT = Path(__file__).resolve().parents[1]
 FEATURES = ['fat', 'egg', 'liquid']
 ELIGIBLE_FLOUR = '薄力粉'
 
+CAKE_FLOUR_ASSUMED_CATEGORIES = {'パウンドケーキ', 'ジェノワーズ', 'シフォンケーキ'}
+
 
 def eligible_flour(recipe):
-    """Do not infer flour type: only an explicit 薄力粉 label is eligible."""
-    return str(recipe.get('flour') or '').strip() == ELIGIBLE_FLOUR
+    """Honor the registered cake-flour assumption for the three core cake classes."""
+    flour = str(recipe.get('flour') or '').strip()
+    if flour == ELIGIBLE_FLOUR:
+        return True
+    return flour == '小麦粉' and recipe.get('category') in CAKE_FLOUR_ASSUMED_CATEGORIES
 
 
 # --- Pluggable estimators -------------------------------------------------
@@ -201,7 +206,7 @@ def main():
         'model': model_label,
         'estimator': args.model,
         'features': FEATURES,
-        'flour_filter': f'flour == {ELIGIBLE_FLOUR!r}',
+        'flour_filter': "explicit 薄力粉, or 小麦粉 in パウンドケーキ/ジェノワーズ/シフォンケーキ (registered cake-flour assumption)",
         'evaluation': 'leave-one-source-host-out; folds missing a target class in training are omitted',
         'observed_recipes': len(rows),
         'observed_per_category': {str(c): int((y == c).sum()) for c in sorted(set(y))},

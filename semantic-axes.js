@@ -40,8 +40,11 @@
     const accuracy=correct/Math.max(1,rows.length),continuity=mixing/Math.max(1,rows.length);
     return {score:accuracy*(.7+.3*continuity),accuracy,continuity};
   }
+  // All wheat-flour variants are treated as the agreed thin-flour baseline;
+  // rice flour and premixed tempura flour are not part of this cake space.
+  function eligibleFlourRows(rows){return rows.filter(r=>!/(米粉|天ぷら粉|ホットケーキミックス)/.test(String(r.flour||'')));}
   function selectAutoAxes(rows){
-    const usable=rows.filter(r=>INPUTS.every(f=>Number.isFinite(Number(r[f.key]))));
+    const usable=eligibleFlourRows(rows).filter(r=>INPUTS.every(f=>Number.isFinite(Number(r[f.key]))));
     const candidates=combinations(INPUTS.map(f=>f.key),3).map(keys=>Object.assign({keys},combinationScore(usable,keys)));
     candidates.sort((a,b)=>b.score-a.score||a.keys.join(',').localeCompare(b.keys.join(',')));
     return {keys:candidates[0]?candidates[0].keys:POUND,score:candidates[0]||null,alternatives:candidates.slice(1,4)};
@@ -67,7 +70,8 @@
     return {keys,components:eigen.slice(0,3).map((e,i)=>({label:'主成分'+(i+1),weights:e.vector,variance:e.value/total})),values};
   }
   function build(rows,anchors,mode){
-    const all=rows.map(r=>Object.assign({},r,{kind:'recipe'})).concat(anchors.map(r=>Object.assign({},r,{kind:'anchor'})));
+    const usableRows=eligibleFlourRows(rows);
+    const all=usableRows.map(r=>Object.assign({},r,{kind:'recipe'})).concat(anchors.map(r=>Object.assign({},r,{kind:'anchor'})));
     if(mode==='pound')return {axes:POUND.map(k=>INPUTS.find(f=>f.key===k)),points:all.map(r=>Object.assign({},r,{coords:POUND.map(k=>Number(r[k])||0)})),description:'小麦粉100g固定。卵・砂糖・純脂肪のパウンド基準座標。バターは純脂肪換算。'};
     if(mode==='pca'){
       const m=pca(all);
@@ -75,7 +79,7 @@
         points:all.map((r,i)=>Object.assign({},r,{coords:m.components.map(c=>c.weights.reduce((s,w,j)=>s+w*m.values[i][j],0))})),
         description:'5つの数値入力を標準化した主成分。軸は元材料の単独量ではありません。',pca:m};
     }
-    const selection=selectAutoAxes(rows);
+    const selection=selectAutoAxes(usableRows);
     return {axes:selection.keys.map(k=>INPUTS.find(f=>f.key===k)),
       points:all.map(r=>Object.assign({},r,{coords:selection.keys.map(k=>Number(r[k])||0)})),
       description:'入力項目から自動選択。近傍カテゴリ一致率と混在度を併せた探索スコア '+(selection.score?selection.score.score.toFixed(3):'—')+'。',
@@ -126,6 +130,6 @@
     canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=clamp(zoom*(e.deltaY<0?1.08:1/1.08),.65,1.8);render();},{passive:false});
     return {render,setMode};
   }
-  const api={INPUTS,selectAutoAxes,pca,build,create};root.RecipeSemanticAxes=api;
+  const api={INPUTS,eligibleFlourRows,selectAutoAxes,pca,build,create};root.RecipeSemanticAxes=api;
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

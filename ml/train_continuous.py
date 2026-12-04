@@ -204,6 +204,7 @@ def main():
         'flour_filter': f'flour == {ELIGIBLE_FLOUR!r}',
         'evaluation': 'leave-one-source-host-out; folds missing a target class in training are omitted',
         'observed_recipes': len(rows),
+        'observed_per_category': {str(c): int((y == c).sum()) for c in sorted(set(y))},
         'evaluated_recipes': evaluated_count,
         'skipped_folds': skipped,
         'correct': correct if evaluated_count else None,
@@ -247,6 +248,7 @@ def main():
         'rows': public,
         'summary': {
             'publicRecipes': len(rows),
+            'eligibleCategoryCounts': {str(c): int((y == c).sum()) for c in sorted(set(y))},
             'displayRecipes': len(all_rows),
             'excludedPublicRecipes': len(all_rows) - len(rows),
             'anchorEstimates': len(anchor_rows),

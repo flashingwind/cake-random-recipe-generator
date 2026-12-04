@@ -35,5 +35,10 @@
       "correct": 3
     }
   },
-  "evaluation_note": "Very small, category-imbalanced sample; exploratory only, not a reliable performance estimate."
+  "evaluation_note": "Very small, category-imbalanced sample; exploratory only, not a reliable performance estimate.",
+  "observed_per_category": {
+    "カステラ": 2,
+    "ソーダブレッド": 5,
+    "ポップオーバー": 4
+  }
 }

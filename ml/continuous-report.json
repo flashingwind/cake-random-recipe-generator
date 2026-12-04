@@ -8,7 +8,7 @@
   ],
   "flour_filter": "explicit 薄力粉, or 小麦粉 in パウンドケーキ/ジェノワーズ/シフォンケーキ (registered cake-flour assumption)",
   "evaluation": "leave-one-source-host-out; folds missing a target class in training are omitted",
-  "observed_recipes": 105,
+  "observed_recipes": 113,
   "observed_per_category": {
     "エンゼルフード": 5,
     "カステラ": 2,
@@ -20,22 +20,21 @@
     "パウンドケーキ": 22,
     "ホットケーキ": 3,
     "ポップオーバー": 4,
-    "マフィン": 2,
-    "ワッフル": 2
+    "マフィン": 8,
+    "ワッフル": 4
   },
-  "evaluated_recipes": 77,
+  "evaluated_recipes": 83,
   "skipped_folds": [
     {
       "host": "www.cotta.jp",
-      "recipes": 28,
+      "recipes": 30,
       "missing_training_classes": [
-        "カステラ",
-        "マフィン"
+        "カステラ"
       ]
     }
   ],
-  "correct": 62,
-  "accuracy": 0.8051948051948052,
+  "correct": 66,
+  "accuracy": 0.7951807228915663,
   "per_category": {
     "エンゼルフード": {
       "count": 4,
@@ -78,12 +77,12 @@
       "correct": 0
     },
     "マフィン": {
-      "count": 0,
-      "correct": 0
+      "count": 5,
+      "correct": 1
     },
     "ワッフル": {
-      "count": 2,
-      "correct": 0
+      "count": 3,
+      "correct": 3
     }
   },
   "evaluation_note": "Very small and category-imbalanced sample; exploratory only, not a reliable performance estimate."

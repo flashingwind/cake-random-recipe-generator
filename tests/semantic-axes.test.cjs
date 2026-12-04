@@ -55,6 +55,10 @@ test('current deduplicated display rows retain only explicitly identified cake f
  const context={};
  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../data/svm-field.js'),'utf8'),context);
  const eligible=require('../semantic-axes.js').eligibleFlourRows(context.SVM_FIELD.rows);
+ assert.equal(context.SVM_FIELD.rows.length,179);
+ assert.equal(context.SVM_FIELD.rows.filter(row=>row.trainingEligible).length,11);
+ assert.equal(context.SVM_FIELD.rows.filter(row=>!row.trainingEligible).length,168);
+ assert.ok(context.SVM_FIELD.rows.filter(row=>row.trainingEligible).every(row=>row.flour==='薄力粉'));
  assert.equal(eligible.length,11);
  assert.equal(selectAutoAxes(eligible).keys.length,3);
  assert.ok(selectAutoAxes(eligible).score && Number.isFinite(selectAutoAxes(eligible).score.score));

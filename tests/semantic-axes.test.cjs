@@ -47,14 +47,14 @@ test('all flour not explicitly identified as cake flour is excluded without muta
  ]);
  const eligible=require('../semantic-axes.js').eligibleFlourRows(mixed);
  assert.equal(eligible.length,rows.length);
- assert.equal(mixed.length,rows.length+2);
+ assert.equal(mixed.length,rows.length+5);
 });
 
-test('current published recipe set selects the pound-basis axes after flour filtering',()=>{
+test('current deduplicated display rows retain only explicitly identified cake flour',()=>{
  const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
  const context={};
  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../data/svm-field.js'),'utf8'),context);
  const eligible=require('../semantic-axes.js').eligibleFlourRows(context.SVM_FIELD.rows);
- assert.equal(eligible.length,11);
+ assert.equal(eligible.length,8);
  assert.deepEqual(selectAutoAxes(eligible).keys,['egg','sugar','fat']);
 });

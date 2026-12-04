@@ -1,7 +1,8 @@
 """Train the 3D probability field from explicitly identified thin-cake-flour recipes.
 
-The source dataset is preserved. Only recipes whose flour field is exactly
-"薄力粉" enter evaluation and final model training; all source recipes remain
+The source dataset is retained with flour labels transcribed from source recipes.
+Explicit "薄力粉" recipes and generic "小麦粉" in the three registered core-cake
+categories enter evaluation and final training; all source recipes remain
 available as display points. Anchor estimates are retained as a separate,
 explicitly synthetic training set.
 """
@@ -26,7 +27,7 @@ CAKE_FLOUR_ASSUMED_CATEGORIES = {'パウンドケーキ', 'ジェノワーズ', 
 
 
 def eligible_flour(recipe):
-    """Honor the registered cake-flour assumption for the three core cake classes."""
+    """Use explicit thin flour, plus the registered assumption for the three core cake classes."""
     flour = str(recipe.get('flour') or '').strip()
     if flour == ELIGIBLE_FLOUR:
         return True

@@ -38,8 +38,8 @@
     const accuracy=correct/Math.max(1,rows.length),continuity=mixing/Math.max(1,rows.length);
     return {score:accuracy*(.7+.3*continuity),accuracy,continuity};
   }
-  // Only explicitly identified thin cake flour is eligible.
-  // Ambiguous or different flour types are excluded; source data is untouched.
+  // Explicit source-confirmed 薄力粉 is eligible, plus generic 小麦粉 in the three
+  // categories registered as cake-flour recipes. Ambiguous and mixed flour types are excluded.
   const CAKE_FLOUR_ASSUMED_CATEGORIES=new Set(['パウンドケーキ','ジェノワーズ','シフォンケーキ']);
   function eligibleFlourRows(rows){
     return rows.filter(r=>{

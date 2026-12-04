@@ -40,8 +40,13 @@
   }
   // Only explicitly identified thin cake flour is eligible.
   // Ambiguous or different flour types are excluded; source data is untouched.
+  const CAKE_FLOUR_ASSUMED_CATEGORIES=new Set(['パウンドケーキ','ジェノワーズ','シフォンケーキ']);
   function eligibleFlourRows(rows){
-    return rows.filter(r=>String(r.flour||'').trim()==='薄力粉');
+    return rows.filter(r=>{
+      if(typeof r.trainingEligible==='boolean')return r.trainingEligible;
+      const flour=String(r.flour||'').trim();
+      return flour==='薄力粉'||(flour==='小麦粉'&&CAKE_FLOUR_ASSUMED_CATEGORIES.has(r.category));
+    });
   }
   function selectAutoAxes(rows){
     const usable=eligibleFlourRows(rows).filter(r=>INPUTS.every(f=>Number.isFinite(Number(r[f.key]))));

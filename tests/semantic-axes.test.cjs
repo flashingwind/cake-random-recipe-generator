@@ -25,6 +25,7 @@ test('automatic mode selects exactly three numeric input fields and reports alte
  assert.equal(new Set(selected.keys).size,3);
  assert.ok(selected.keys.every(key=>INPUTS.some(field=>field.key===key)));
  assert.ok(selected.score && Number.isFinite(selected.score.score));
+ assert.ok(selected.score.accuracy>0);
  assert.ok(selected.alternatives.length>0);
 });
 
@@ -34,4 +35,14 @@ test('PCA returns three finite components and projects all input rows',()=>{
  assert.equal(model.points.length,rows.length+anchors.length);
  assert.ok(model.points.every(point=>point.coords.length===3&&point.coords.every(Number.isFinite)));
  assert.ok(model.pca.components.every(component=>Number.isFinite(component.variance)));
+});
+
+test('rice flour and premixed flour are excluded without mutating source rows',()=>{
+ const mixed=rows.concat([
+  {id:'rice',category:'米粉ケーキ',flour:'米粉',egg:80,sugar:80,fat:30,liquid:50,bp:2},
+  {id:'tempura',category:'天ぷら',flour:'天ぷら粉',egg:80,sugar:80,fat:30,liquid:50,bp:2}
+ ]);
+ const eligible=require('../semantic-axes.js').eligibleFlourRows(mixed);
+ assert.equal(eligible.length,rows.length);
+ assert.equal(mixed.length,rows.length+2);
 });

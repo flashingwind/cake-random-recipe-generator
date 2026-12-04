@@ -173,7 +173,7 @@
     <p class="note">成立境界の探索に使う参照点・出典・換算値は<a href="https://github.com/flashingwind/cake-random-recipe-generator#成立境界の探索試験的" target="_blank" rel="noopener">READMEの「成立境界の探索」</a>にまとめています。3D図では参照点までの経路を選んで表示できます。</p>
   </section>
 </main>
-<script src="data/svm-field.js?v=bb89fbc66c0f"></script>
+<script src="data/svm-field.js?v=0295accb1747"></script>
 <script src="data/viability-grid.js?v=0414232a5d65"></script>
 <script src="svm-regions.js?v=1bbcd2ec9bee"></script>
 <script src="overview-3d.js?v=83039b6caa24"></script>
@@ -758,7 +758,7 @@ function render(syncSliders = true){
   regionTiles = makeRegionTiles();
   for (const m of ['cream','foam','separate','mix']) drawPlot(document.getElementById('plot-'+m), m);
 }
-document.getElementById('trainingSummary').textContent = `使用モデル：${SVM_FIELD.model}。薄力粉明記の実レシピ${SVM_FIELD.summary.publicRecipes}件＋基準点${SVM_FIELD.summary.anchorEstimates}件で学習（対象外${SVM_FIELD.summary.excludedPublicRecipes}件は表示用のみ）。`;
+document.getElementById('trainingSummary').textContent = `使用モデル：${SVM_FIELD.model}。薄力粉明記の実レシピ${SVM_FIELD.summary.publicRecipes}件＋基準点${SVM_FIELD.summary.anchorEstimates}件で学習（対象外${SVM_FIELD.summary.excludedPublicRecipes}件は表示用のみ）。実レシピの内訳：${Object.entries(SVM_FIELD.summary.eligibleCategoryCounts).map(([name,count])=>`${name}${count}件`).join('・')}。`;
 
 // Boundary probes are independent of KDE training. Ingredient quantities below
 // are approximate grams per 100 g flour, transcribed from sourced recipes.

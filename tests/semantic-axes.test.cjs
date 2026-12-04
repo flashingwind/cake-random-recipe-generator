@@ -57,7 +57,7 @@ test('current deduplicated display rows retain only explicitly identified cake f
  const eligible=require('../semantic-axes.js').eligibleFlourRows(context.SVM_FIELD.rows);
  assert.equal(context.SVM_FIELD.rows.length,179);
  assert.equal(context.SVM_FIELD.rows.filter(row=>row.trainingEligible).length,76);
- assert.equal(context.SVM_FIELD.rows.filter(row=>!row.trainingEligible).length,102);
+ assert.equal(context.SVM_FIELD.rows.filter(row=>!row.trainingEligible).length,103);
  assert.ok(context.SVM_FIELD.rows.filter(row=>row.trainingEligible).every(row=>row.flour==='薄力粉'||(row.flour==='小麦粉'&&['パウンドケーキ','ジェノワーズ','シフォンケーキ'].includes(row.category))));
  assert.equal(context.SVM_FIELD.summary.eligibleCategoryCounts['パウンドケーキ'],22);
  assert.equal(context.SVM_FIELD.summary.eligibleCategoryCounts['ジェノワーズ'],18);
@@ -68,7 +68,7 @@ test('current deduplicated display rows retain only explicitly identified cake f
  assert.equal(context.SVM_FIELD.probabilities.length,14007);
  assert.ok(context.SVM_FIELD.probabilities.every(p=>p.length===context.SVM_FIELD.classes.length));
  assert.ok(context.SVM_FIELD.probabilities.every(p=>Math.abs(p.reduce((sum,v)=>sum+v,0)-1)<0.0001));
- assert.equal(eligible.length,77);
+ assert.equal(eligible.length,76);
  assert.equal(selectAutoAxes(eligible).keys.length,3);
  assert.ok(selectAutoAxes(eligible).score && Number.isFinite(selectAutoAxes(eligible).score.score));
 });

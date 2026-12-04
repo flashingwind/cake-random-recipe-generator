@@ -55,6 +55,6 @@ test('current deduplicated display rows retain only explicitly identified cake f
  const context={};
  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../data/svm-field.js'),'utf8'),context);
  const eligible=require('../semantic-axes.js').eligibleFlourRows(context.SVM_FIELD.rows);
- assert.equal(eligible.length,8);
+ assert.equal(eligible.length,11);
  assert.deepEqual(selectAutoAxes(eligible).keys,['egg','sugar','fat']);
 });

@@ -19,6 +19,8 @@ class EligibleFlourTests(unittest.TestCase):
             ("ジェノワーズ", "強力粉"), ("シフォンケーキ", "全粒粉"),
             ("マフィン", "小麦粉"), ("ホットケーキ", "小麦粉"),
             ("パウンドケーキ", "米粉+小麦粉"),
+            ("スコーン", "薄力粉・準強力粉"), ("ワッフル", "薄力粉・強力粉"),
+            ("ソーダブレッド", "全粒粉・薄力粉"),
         ]:
             with self.subTest(category=category, flour=flour):
                 self.assertFalse(eligible_flour({"category": category, "flour": flour}))
